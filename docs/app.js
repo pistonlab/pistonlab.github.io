@@ -68,6 +68,14 @@
   const dB = (a) => 20 * Math.log10((RHO * W.Sd * a) / (2 * Math.PI) / 2e-5);
   const maxSpl = (d, Va) => dB(d.a * Math.min(Va, XMAX / d.x));
 
+
+  function heroVideo() {
+    const v = $("hero-vid"), dark = matchMedia("(prefers-color-scheme: dark)").matches, k = dark ? "dark" : "light";
+    if (v.dataset.k === k) return;
+    v.dataset.k = k; v.poster = `media/woofer-${k}.jpg`; v.src = `media/woofer-${k}.mp4`;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
+  }
+
   let charts = [];
   function build() {
     charts.forEach((c) => c.destroy()); charts = [];
@@ -163,9 +171,21 @@
     g6.fb = slider($("c6"), "l_fb", 25, 60, 0.5, 40, (v) => v.toFixed(1) + " Hz", up6);
 
     charts = [ch1, ch2, ch3, ch4, ch5, ch6, ch6b];
-    applyText(); up1(); up2(); up3(); up4(); up5(); up6();
+    applyText(); up1(); up2(); up3(); up4(); up5(); up6(); route(false); heroVideo();
   }
 
+
+  const PAGES = ["intro", "s1", "s2", "s3", "s4", "s5", "s6"];
+  function route(scroll) {
+    const h = location.hash.slice(1), id = PAGES.includes(h) ? h : "intro", i = PAGES.indexOf(id);
+    document.querySelectorAll("main > section").forEach((s) => (s.hidden = (s.id || s.dataset.page) !== id));
+    document.querySelectorAll("#side a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+    const nav = (el, j, k) => { el.classList.toggle("empty", j < 0 || j >= PAGES.length); if (j >= 0 && j < PAGES.length) { el.href = "#" + PAGES[j]; el.innerHTML = (k === "pg_prev" ? "← " : "") + t(k) + " · " + t("nav" + j) + (k === "pg_next" ? " →" : ""); } };
+    nav($("prev"), i - 1, "pg_prev"); nav($("next"), i + 1, "pg_next");
+    charts.forEach((c) => c.resize());
+    if (scroll) window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", () => route(true));
   function applyText() {
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     document.querySelectorAll("[data-i18n]").forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
