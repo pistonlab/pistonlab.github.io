@@ -52,10 +52,26 @@
   const f3of = (fn) => { for (let f = 10; f < 500; f *= 1.002) if (fn(f) >= -3) return f; return NaN; };
   const portLen = (Vb, fb, d = 0.05) => { const r = d / 2, Sp = Math.PI * r * r; return (C0 * C0 * Sp) / ((2 * Math.PI * fb) ** 2 * (Vb / 1000)) - 1.46 * r; };
 
+
+  // section 6: cone travel per volt (m) and radiated acceleration per volt, sealed (fb = 0) or ported, two-mass model
+  const XMAX = 0.006, WS = 2 * Math.PI * W.fs, KT = W.Mms * WS * WS, CT = (WS * W.Mms) / W.Qts;
+  const cmul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+  function drive(f, Vb, fb, QL = 7) {
+    const w = 2 * Math.PI * f, F = [(W.BL * 1) / W.Re, 0], kb = (KT * VAS) / Vb;
+    const a11 = [KT + kb - W.Mms * w * w, w * CT];
+    if (!fb) { const X = cdiv(F, a11); return { x: cabs(X[0], X[1]), a: w * w * cabs(X[0], X[1]) }; }
+    const wb = 2 * Math.PI * fb, M = kb / (wb * wb), a22 = [kb - M * w * w, (w * wb * M) / QL];
+    const det = cmul(a11, a22); det[0] -= kb * kb;
+    const X = cdiv(cmul(F, a22), det), Z = cdiv([-kb * F[0], -kb * F[1]], det);
+    return { x: cabs(X[0], X[1]), a: w * w * cabs(X[0] + Z[0], X[1] + Z[1]) };
+  }
+  const dB = (a) => 20 * Math.log10((RHO * W.Sd * a) / (2 * Math.PI) / 2e-5);
+  const maxSpl = (d, Va) => dB(d.a * Math.min(Va, XMAX / d.x));
+
   let charts = [];
   function build() {
     charts.forEach((c) => c.destroy()); charts = [];
-    ["c1", "c2", "c3", "c4", "c5"].forEach((id) => ($(id).innerHTML = ""));
+    ["c1", "c2", "c3", "c4", "c5", "c6"].forEach((id) => ($(id).innerHTML = ""));
     const teal = css("--teal"), gray = css("--gray"), amber = css("--amber");
 
     // 1
@@ -121,8 +137,33 @@
     g5.vb = slider($("c5"), "l_vb", 5, 60, 0.1, 12.7, (v) => v.toFixed(1) + " L", up5);
     g5.fb = slider($("c5"), "l_fb", 25, 60, 0.5, 40, (v) => v.toFixed(1) + " Hz", up5);
 
-    charts = [ch1, ch2, ch3, ch4, ch5];
-    applyText(); up1(); up2(); up3(); up4(); up5();
+
+    // 6 max loudness
+    const f6 = FS(10, 500, 240), set6 = tiles($("t6"), ["t_m40s", "t_m40v", "t_xfb", "t_cross"]);
+    const ch6 = chart("p6", "ax_spl", [{ label: t("lg_vented"), borderColor: amber }, { label: t("lg_sealed"), borderColor: teal }, { label: t("lg_xline").replace(/<\/?sub>/g, ""), borderColor: gray, borderDash: [6, 4], borderWidth: 1.5 }], 500);
+    const ch6b = chart("p6b", "ax_xmm", [{ label: t("lg_vented"), borderColor: amber }, { label: t("lg_sealed"), borderColor: teal }, { label: t("lg_xmax").replace(/<\/?sub>/g, ""), borderColor: gray, borderDash: [6, 4], borderWidth: 1.5 }], 500);
+    const g6 = {};
+    const up6 = () => { const Va = Math.sqrt(8 * g6.pw()), vs = g6.vbs(), vv = g6.vbv(), fb = g6.fb();
+      const S = (f) => drive(f, vs, 0), V = (f) => drive(f, vv, fb);
+      ch6.data.datasets[0].data = f6.map((f) => ({ x: f, y: maxSpl(V(f), Va) }));
+      ch6.data.datasets[1].data = f6.map((f) => ({ x: f, y: maxSpl(S(f), Va) }));
+      ch6.data.datasets[2].data = f6.map((f) => ({ x: f, y: dB((2 * Math.PI * f) ** 2 * XMAX) }));
+      ch6.options.scales.y.min = 60; ch6.options.scales.y.max = 120; ch6.update();
+      ch6b.data.datasets[0].data = f6.map((f) => ({ x: f, y: Math.min(25, 1000 * V(f).x * Va) }));
+      ch6b.data.datasets[1].data = f6.map((f) => ({ x: f, y: Math.min(25, 1000 * S(f).x * Va) }));
+      ch6b.data.datasets[2].data = f6.map((f) => ({ x: f, y: 6 }));
+      ch6b.options.scales.y.min = 0; ch6b.options.scales.y.max = 25; ch6b.update();
+      set6("t_m40s", maxSpl(S(40), Va).toFixed(1) + " dB"); set6("t_m40v", maxSpl(V(40), Va).toFixed(1) + " dB");
+      set6("t_xfb", (1000 * Math.min(V(fb).x * Va, XMAX)).toFixed(1) + " mm");
+      let fc = NaN; for (let f = 10; f < 200; f *= 1.005) if (maxSpl(V(f), Va) >= maxSpl(S(f), Va)) { fc = f; break; }
+      set6("t_cross", Math.round(fc) + " Hz"); };
+    g6.pw = slider($("c6"), "l_pw", 5, 200, 5, 50, (v) => v + " W", up6);
+    g6.vbs = slider($("c6"), "l_vbs", 3, 60, 0.1, 7.1, (v) => v.toFixed(1) + " L", up6);
+    g6.vbv = slider($("c6"), "l_vbv", 5, 60, 0.1, 12.7, (v) => v.toFixed(1) + " L", up6);
+    g6.fb = slider($("c6"), "l_fb", 25, 60, 0.5, 40, (v) => v.toFixed(1) + " Hz", up6);
+
+    charts = [ch1, ch2, ch3, ch4, ch5, ch6, ch6b];
+    applyText(); up1(); up2(); up3(); up4(); up5(); up6();
   }
 
   function applyText() {

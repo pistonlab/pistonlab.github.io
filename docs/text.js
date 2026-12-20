@@ -70,6 +70,23 @@ $$m\\,x''+d\\,x'+k\\,x=F+S_d\\,\\Delta p,\\qquad M_p\\,y''+r\\,y'=S_p\\,\\Delta 
 $$G=\\frac{s^4}{s^4+a_1s^3+a_2s^2+a_3s+1},\\quad a_1=\\frac{Q_L+hQ_{ts}}{\\sqrt h\\,Q_LQ_{ts}},\\quad a_2=\\frac{h+(\\alpha+1+h^2)Q_LQ_{ts}}{h\\,Q_LQ_{ts}},\\quad a_3=\\frac{hQ_L+Q_{ts}}{\\sqrt h\\,Q_LQ_{ts}}.$$
 <p>Far below f<sub>b</sub>, G ≈ s⁴: halving the frequency divides the output by 16, which is 24 dB per octave.</p>
 <p>Example: in 0.45 ft³ (12.7 L) tuned to 40 Hz, the model gives −3 dB at about 49 Hz. Parts Express lists 48 Hz for this volume.</p>`,
+  nav6: "6 · Max loudness",
+  l_pw: "Amplifier power (8 Ω)", l_vbs: "Sealed box V<sub>b</sub>", l_vbv: "Ported box V<sub>b</sub>",
+  t_m40s: "Max at 40 Hz, sealed", t_m40v: "Max at 40 Hz, ported", t_xfb: "Ported cone travel at f<sub>b</sub>", t_cross: "Below this, sealed wins",
+  lg_xline: "Cone alone at X<sub>max</sub>", lg_xmax: "X<sub>max</sub> = 6 mm", ax_xmm: "Cone travel at full power (mm)",
+  s6_h: "How loud can it go? The excursion limit",
+  s6_p: "The cone can only travel so far. The RS180-8 is rated for X<sub>max</sub> = 6 mm each way; push further and the voice coil leaves the magnet gap and the sound distorts. Section 3 says the sound pressure follows the cone's acceleration, and acceleration is ω²X. So at low frequency, where ω is small, the same loudness needs a much bigger swing. Put X = X<sub>max</sub> into section 3 and you get the ceiling for a cone working alone:",
+  s6_note: "Each curve is the lower of two ceilings at every frequency: the amplifier runs out of voltage, or the cone reaches X<sub>max</sub>. Sound pressure at 1 m, half space. Near f<sub>b</sub> the ported box goes well above the grey line, because the port, not the cone, is making the sound.",
+  s6_note2: "How far the cone moves when the amplifier gives everything it has. The ported cone nearly stops at f<sub>b</sub>, then swings wildly below it, because the box air no longer holds it back. That is why ported speakers are usually sold with a filter that cuts the deep bass under f<sub>b</sub>. Model limits: voice-coil heating and the nonlinear suspension are ignored, and the two-mass model here agrees with section 5's formula to within about 0.5 dB.",
+  s6_proof: `<h4>1. The ceiling for a cone working alone</h4><p>From section 3, p = ρS<sub>d</sub>a/(2πr). For a sine wave a = ω²X, so at X = X<sub>max</sub>:</p>
+$$L_{max}=20\\log_{10}\\frac{\\rho S_d\\,\\omega^2 X_{max}}{2\\pi r\\,p_{ref}},\\qquad p_{ref}=20\\ \\mu\\text{Pa}.$$
+<p>Halving f divides ω² by 4, which is 12 dB per octave. In a sealed box all the sound comes from the cone, so this line does not depend on the box size at all. A smaller box only means you need more voltage to reach it.</p>
+<h4>2. Two ceilings</h4><p>Everything in the model is linear, so the cone travel is the voltage times a fixed number at each frequency: X = V·H(f), and the sound level is L<sub>1V</sub>(f) + 20 log<sub>10</sub>V. The voltage is capped twice. An amplifier of power P into a nominal 8 Ω gives at most V<sub>amp</sub> = √(8P), and the cone allows at most X<sub>max</sub>/|H(f)|. So</p>
+$$L_{max}(f)=L_{1V}(f)+20\\log_{10}\\min\\!\\Big(\\sqrt{8P},\\ \\frac{X_{max}}{|H(f)|}\\Big).$$
+<h4>3. Why the ported cone stands still at f<sub>b</sub></h4><p>Write the port air's motion as Z, in units of cone travel (port volume moved divided by S<sub>d</sub>). The box air is a spring of stiffness k<sub>b</sub> = αk (section 4) pushing on both: its force is −k<sub>b</sub>(X + Z). With port mass M = k<sub>b</sub>/ω<sub>b</sub>² and port losses r = ω<sub>b</sub>M/Q<sub>L</sub>, a sine input gives two equations:</p>
+$$\\begin{pmatrix}k+k_b-m\\omega^2+j\\omega c_t & k_b\\\\ k_b & k_b-M\\omega^2+j\\omega r\\end{pmatrix}\\begin{pmatrix}X\\\\ Z\\end{pmatrix}=\\begin{pmatrix}BL\\,V/R_e\\\\ 0\\end{pmatrix}.$$
+<p>At ω = ω<sub>b</sub> the bottom-right entry is k<sub>b</sub> − k<sub>b</sub> = 0 (apart from the small loss term), so the second row reads k<sub>b</sub>X ≈ 0: the cone barely moves while the port does the work. The sound comes from X + Z together.</p>
+<p>Example, 50 W: at 40 Hz the sealed 7.1 L box tops out at about 92.6 dB and the ported 12.7 L box at 98.5 dB. At 20 Hz it flips: 81.0 dB sealed against 71.8 dB ported, because the ported cone would have to swing 13 mm.</p>`,
   next_h: "Coming next",
   next_p: "Measuring real speakers with a phone: a frequency sweep and a Fourier transform, to check these curves against reality.",
   foot: "Woofer parameters as published by",
@@ -145,6 +162,23 @@ $$m\\,x''+d\\,x'+k\\,x=F+S_d\\,\\Delta p,\\qquad M_p\\,y''+r\\,y'=S_p\\,\\Delta 
 $$G=\\frac{s^4}{s^4+a_1s^3+a_2s^2+a_3s+1},\\quad a_1=\\frac{Q_L+hQ_{ts}}{\\sqrt h\\,Q_LQ_{ts}},\\quad a_2=\\frac{h+(\\alpha+1+h^2)Q_LQ_{ts}}{h\\,Q_LQ_{ts}},\\quad a_3=\\frac{hQ_L+Q_{ts}}{\\sqrt h\\,Q_LQ_{ts}}.$$
 <p>远低于 f<sub>b</sub> 时 G ≈ s⁴：频率减半，输出变成十六分之一，也就是每个八度掉 24 dB。</p>
 <p>例子：0.45 立方英尺（12.7 升）、调谐到 40 Hz，模型给出 −3 dB 点约 49 Hz。Parts Express 对这个容积标的是 48 Hz。</p>`,
+  nav6: "6 · 最大音量",
+  l_pw: "功放功率（8 Ω）", l_vbs: "密封箱 V<sub>b</sub>", l_vbv: "开孔箱 V<sub>b</sub>",
+  t_m40s: "40 Hz 最大声压，密封箱", t_m40v: "40 Hz 最大声压，开孔箱", t_xfb: "开孔箱在 f<sub>b</sub> 的纸盆行程", t_cross: "低于这个频率密封箱更响",
+  lg_xline: "纸盆单独出声、走到 X<sub>max</sub>", lg_xmax: "X<sub>max</sub> = 6 mm", ax_xmm: "满功率时纸盆行程 (mm)",
+  s6_h: "最大能放多大声：纸盆行程的极限",
+  s6_p: "纸盆能走的距离是有限的。RS180-8 标的 X<sub>max</sub> 是单边 6 毫米，再往外推，音圈就跑出磁隙，声音开始失真。第 3 节说声压跟着纸盆的加速度走，而加速度等于 ω²X。所以频率越低、ω 越小，要同样响就得摆得越远。把 X = X<sub>max</sub> 代进第 3 节的公式，就得到纸盆单独出声时的天花板：",
+  s6_note: "每条曲线在每个频率上取两个天花板里较低的那个：要么功放电压用完了，要么纸盆走到了 X<sub>max</sub>。声压按 1 米、半空间计算。在 f<sub>b</sub> 附近开孔箱远远高出灰线，因为这时出声的主要是管子，不是纸盆。",
+  s6_note2: "功放开到最大时纸盆走多远。开孔箱的纸盆在 f<sub>b</sub> 几乎停住，低于 f<sub>b</sub> 却猛摆，因为箱内空气不再拦着它。这就是为什么开孔音箱一般要配一个滤波器，把 f<sub>b</sub> 以下的超低音切掉。模型的局限：没算音圈发热，也没算悬挂的非线性；这里用的两质量模型和第 5 节的公式相差大约 0.5 dB 以内。",
+  s6_proof: `<h4>1. 纸盆单独出声时的天花板</h4><p>第 3 节：p = ρS<sub>d</sub>a/(2πr)。正弦运动时 a = ω²X，所以 X = X<sub>max</sub> 时：</p>
+$$L_{max}=20\\log_{10}\\frac{\\rho S_d\\,\\omega^2 X_{max}}{2\\pi r\\,p_{ref}},\\qquad p_{ref}=20\\ \\mu\\text{Pa}.$$
+<p>频率减半，ω² 变成四分之一，也就是每个八度掉 12 dB。密封箱里所有声音都来自纸盆，所以这条线和箱子大小完全无关。箱子小只意味着要更大的电压才能顶到这条线。</p>
+<h4>2. 两个天花板</h4><p>模型里一切都是线性的，所以在每个频率上，纸盆行程等于电压乘一个固定的数：X = V·H(f)，声压级是 L<sub>1V</sub>(f) + 20 log<sub>10</sub>V。电压有两个上限：功率 P 的功放接标称 8 Ω，最多给 V<sub>amp</sub> = √(8P)；纸盆最多允许 X<sub>max</sub>/|H(f)|。所以</p>
+$$L_{max}(f)=L_{1V}(f)+20\\log_{10}\\min\\!\\Big(\\sqrt{8P},\\ \\frac{X_{max}}{|H(f)|}\\Big).$$
+<h4>3. 为什么开孔箱的纸盆在 f<sub>b</sub> 停住</h4><p>把管内空气的运动记作 Z，单位换算成纸盆行程（管子推动的空气体积除以 S<sub>d</sub>）。箱内空气是一根硬度 k<sub>b</sub> = αk 的弹簧（第 4 节），同时顶着两者，力是 −k<sub>b</sub>(X + Z)。管内空气质量 M = k<sub>b</sub>/ω<sub>b</sub>²，管子损耗 r = ω<sub>b</sub>M/Q<sub>L</sub>。对正弦输入得到两条方程：</p>
+$$\\begin{pmatrix}k+k_b-m\\omega^2+j\\omega c_t & k_b\\\\ k_b & k_b-M\\omega^2+j\\omega r\\end{pmatrix}\\begin{pmatrix}X\\\\ Z\\end{pmatrix}=\\begin{pmatrix}BL\\,V/R_e\\\\ 0\\end{pmatrix}.$$
+<p>当 ω = ω<sub>b</sub> 时，右下角那一项是 k<sub>b</sub> − k<sub>b</sub> = 0（只剩很小的损耗项），第二行就变成 k<sub>b</sub>X ≈ 0：纸盆几乎不动，活都让管子干了。声音来自 X + Z 两者合起来。</p>
+<p>例子，50 瓦：40 Hz 时 7.1 升密封箱最多约 92.6 dB，12.7 升开孔箱 98.5 dB。到 20 Hz 反过来：密封箱 81.0 dB，开孔箱只有 71.8 dB，因为开孔箱的纸盆得摆 13 毫米。</p>`,
   next_h: "接下来",
   next_p: "用手机测真实喇叭：扫频录音加傅里叶变换，拿真实测量来检验这些曲线。",
   foot: "喇叭参数来自",
