@@ -70,7 +70,7 @@ $$m\\,x''+d\\,x'+k\\,x=F+S_d\\,\\Delta p,\\qquad M_p\\,y''+r\\,y'=S_p\\,\\Delta 
 $$G=\\frac{s^4}{s^4+a_1s^3+a_2s^2+a_3s+1},\\quad a_1=\\frac{Q_L+hQ_{ts}}{\\sqrt h\\,Q_LQ_{ts}},\\quad a_2=\\frac{h+(\\alpha+1+h^2)Q_LQ_{ts}}{h\\,Q_LQ_{ts}},\\quad a_3=\\frac{hQ_L+Q_{ts}}{\\sqrt h\\,Q_LQ_{ts}}.$$
 <p>Far below f<sub>b</sub>, G ≈ s⁴: halving the frequency divides the output by 16, which is 24 dB per octave.</p>
 <p>Example: in 0.45 ft³ (12.7 L) tuned to 40 Hz, the model gives −3 dB at about 49 Hz. Parts Express lists 48 Hz for this volume.</p>`,
-  nav6: "6 · Max loudness", nav0: "Start", vid_cap: "A cutaway of a 6.5-inch woofer: cone, dust cap and voice coil move as one piece, while the rubber surround and the spider stretch to let them. The stroke is exaggerated to 9 mm for visibility; this driver's real limit is 6 mm (section 6).", pg_prev: "Previous", pg_next: "Next",
+  nav6: "6 · Max loudness", nav0: "Start", title: "Piston Lab — deriving a loudspeaker from F = ma", desc: "A loudspeaker built up from first principles: a mass on a spring, an electric circuit, and a piston pushing air. Interactive sliders and the math, proved, in every section.", vid_cap: "A cutaway of a 6.5-inch woofer: cone, dust cap and voice coil move as one piece, while the rubber surround and the spider stretch to let them. The stroke is exaggerated to 9 mm for visibility; this driver's real limit is 6 mm (section 6).", pg_prev: "Previous", pg_next: "Next",
   l_pw: "Amplifier power (8 Ω)", l_vbs: "Sealed box V<sub>b</sub>", l_vbv: "Ported box V<sub>b</sub>",
   t_m40s: "Max at 40 Hz, sealed", t_m40v: "Max at 40 Hz, ported", t_xfb: "Ported cone travel at f<sub>b</sub>", t_cross: "Below this, sealed wins",
   lg_xline: "Cone alone at X<sub>max</sub>", lg_xmax: "X<sub>max</sub> = 6 mm", ax_xmm: "Cone travel at full power (mm)",
@@ -162,7 +162,7 @@ $$m\\,x''+d\\,x'+k\\,x=F+S_d\\,\\Delta p,\\qquad M_p\\,y''+r\\,y'=S_p\\,\\Delta 
 $$G=\\frac{s^4}{s^4+a_1s^3+a_2s^2+a_3s+1},\\quad a_1=\\frac{Q_L+hQ_{ts}}{\\sqrt h\\,Q_LQ_{ts}},\\quad a_2=\\frac{h+(\\alpha+1+h^2)Q_LQ_{ts}}{h\\,Q_LQ_{ts}},\\quad a_3=\\frac{hQ_L+Q_{ts}}{\\sqrt h\\,Q_LQ_{ts}}.$$
 <p>远低于 f<sub>b</sub> 时 G ≈ s⁴：频率减半，输出变成十六分之一，也就是每个八度掉 24 dB。</p>
 <p>例子：0.45 立方英尺（12.7 升）、调谐到 40 Hz，模型给出 −3 dB 点约 49 Hz。Parts Express 对这个容积标的是 48 Hz。</p>`,
-  nav6: "6 · 最大音量", nav0: "开场", vid_cap: "6.5 寸低音喇叭剖面：纸盆、防尘帽和音圈作为一个整体前后推，外圈的橡胶折环和下面的定心支片被拉伸、压扁来配合它。为了看得清楚，行程夸张到了 9 毫米；这只喇叭真实的极限是 6 毫米（见第 6 节）。", pg_prev: "上一节", pg_next: "下一节",
+  nav6: "6 · 最大音量", nav0: "开场", title: "Piston Lab — 从 F = ma 推出一个喇叭", desc: "从第一性原理推出一个喇叭：弹簧上的质量、一个电路、一个推空气的活塞。共振、电压驱动、声压、密封箱、开孔箱、最大音量，每节都有交互滑块和数学证明。", vid_cap: "6.5 寸低音喇叭剖面：纸盆、防尘帽和音圈作为一个整体前后推，外圈的橡胶折环和下面的定心支片被拉伸、压扁来配合它。为了看得清楚，行程夸张到了 9 毫米；这只喇叭真实的极限是 6 毫米（见第 6 节）。", pg_prev: "上一节", pg_next: "下一节",
   l_pw: "功放功率（8 Ω）", l_vbs: "密封箱 V<sub>b</sub>", l_vbv: "开孔箱 V<sub>b</sub>",
   t_m40s: "40 Hz 最大声压，密封箱", t_m40v: "40 Hz 最大声压，开孔箱", t_xfb: "开孔箱在 f<sub>b</sub> 的纸盆行程", t_cross: "低于这个频率密封箱更响",
   lg_xline: "纸盆单独出声、走到 X<sub>max</sub>", lg_xmax: "X<sub>max</sub> = 6 mm", ax_xmm: "满功率时纸盆行程 (mm)",

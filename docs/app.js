@@ -1,6 +1,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  let lang = localStorage.getItem("pl-lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
+  const qlang = new URLSearchParams(location.search).get("lang");
+  let lang = ["en", "zh"].includes(qlang) ? qlang : localStorage.getItem("pl-lang") || (navigator.language.startsWith("zh") ? "zh" : "en");
   const t = (k) => TEXT[lang][k];
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const FS = (lo, hi, n) => Array.from({ length: n + 1 }, (_, i) => lo * Math.pow(hi / lo, i / n));
@@ -187,13 +188,13 @@
   }
   window.addEventListener("hashchange", () => route(true));
   function applyText() {
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en"; document.title = t("title"); document.querySelector('meta[name="description"]').content = t("desc");
     document.querySelectorAll("[data-i18n]").forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
     document.querySelectorAll(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     document.querySelectorAll(".proof > div").forEach((el) => renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }], throwOnError: false }));
   }
   document.querySelectorAll(".eq").forEach((el) => katex.render(el.dataset.tex, el, { displayMode: true, throwOnError: false }));
-  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("pl-lang", lang); build(); }));
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("pl-lang", lang); history.replaceState(null, "", (lang === "zh" ? "?lang=zh" : location.pathname) + location.hash); build(); }));
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", build);
   build();
 })();
