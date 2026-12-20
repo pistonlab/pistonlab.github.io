@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piston Lab — deriving a loudspeaker from F = ma</title>
+<meta name="description" content="A loudspeaker built up from first principles: a mass on a spring, an electric circuit, and a piston pushing air. Interactive sliders and the math, proved, in every section.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><span class="dot"></span>Piston Lab</a>
+  <nav class="toc">
+    <a href="#s1" data-i18n="nav1"></a><a href="#s2" data-i18n="nav2"></a><a href="#s3" data-i18n="nav3"></a>
+  </nav>
+  <div class="lang"><button type="button" data-lang="en">EN</button><button type="button" data-lang="zh">中文</button></div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kick" data-i18n="kick"></p>
+    <h1 data-i18n="h1"></h1>
+    <p class="lead" data-i18n="lead"></p>
+  </section>
+
+  <section id="s1" class="sec">
+    <div class="tag">01</div>
+    <h2 data-i18n="s1_h"></h2>
+    <p data-i18n="s1_p"></p>
+    <div class="eq" data-tex="m\,x''+c\,x'+k\,x=BL\,i(t)"></div>
+    <div class="ctl" id="c1"></div>
+    <div class="tiles" id="t1"></div>
+    <div class="plot"><canvas id="p1"></canvas></div>
+    <p class="note" data-i18n="s1_note"></p>
+    <details class="proof"><summary data-i18n="proof"></summary><div data-i18n="s1_proof"></div></details>
+  </section>
+
+  <section id="s2" class="sec">
+    <div class="tag">02</div>
+    <h2 data-i18n="s2_h"></h2>
+    <p data-i18n="s2_p"></p>
+    <div class="eq" data-tex="m\,x''+\Big(c+\frac{(BL)^2}{R_e}\Big)x'+k\,x=\frac{BL}{R_e}\,V(t)"></div>
+    <div class="ctl" id="c2"></div>
+    <div class="tiles" id="t2"></div>
+    <div class="plot"><canvas id="p2"></canvas></div>
+    <p class="note" data-i18n="s2_note"></p>
+    <details class="proof"><summary data-i18n="proof"></summary><div data-i18n="s2_proof"></div></details>
+  </section>
+
+  <section id="s3" class="sec">
+    <div class="tag">03</div>
+    <h2 data-i18n="s3_h"></h2>
+    <p data-i18n="s3_p"></p>
+    <div class="eq" data-tex="p=\frac{\rho\,S_d\,a}{2\pi r}"></div>
+    <div class="ctl" id="c3"></div>
+    <div class="tiles" id="t3"></div>
+    <div class="plot tall"><canvas id="p3"></canvas></div>
+    <p class="note" data-i18n="s3_note"></p>
+    <table class="params" id="params"></table>
+    <details class="proof"><summary data-i18n="proof"></summary><div data-i18n="s3_proof"></div></details>
+  </section>
+
+  <section class="sec next">
+    <h2 data-i18n="next_h"></h2>
+    <p data-i18n="next_p"></p>
+  </section>
+</main>
+<footer><span data-i18n="foot"></span> <a href="https://www.parts-express.com/Dayton-Audio-RS180-8-7-Reference-Woofer-295-355">Parts Express · Dayton Audio RS180-8</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
