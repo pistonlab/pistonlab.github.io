@@ -40,10 +40,22 @@
   }
   function tiles(box, keys) { box.innerHTML = keys.map((k) => `<div class="tile"><span data-i18n="${k}"></span><b id="${box.id}${k}"></b></div>`).join(""); return (k, v) => ($(box.id + k).textContent = v); }
 
+  // box responses, relative to the flat level (dB)
+  const VAS = 24.35, RHO = 1.2, C0 = 343;
+  const cabs = (re, im) => Math.hypot(re, im);
+  function sealedDb(f, Vb) { const a = Vb ? VAS / Vb : 0, fc = W.fs * Math.sqrt(1 + a), Q = W.Qts * Math.sqrt(1 + a), u = f / fc;
+    return 20 * Math.log10((u * u) / cabs(1 - u * u, u / Q)); }
+  function ventedDb(f, Vb, fb, QL = 7) { const a = VAS / Vb, h = fb / W.fs, Qt = W.Qts, sh = Math.sqrt(h);
+    const a1 = (QL + h * Qt) / (sh * QL * Qt), a2 = (h + (a + 1 + h * h) * QL * Qt) / (h * QL * Qt), a3 = (h * QL + Qt) / (sh * QL * Qt), u = f / (W.fs * sh);
+    // s = ju: s^4 = u^4, s^3 = -j u^3, s^2 = -u^2, s = j u
+    return 20 * Math.log10(u ** 4 / cabs(u ** 4 - a2 * u * u + 1, -a1 * u ** 3 + a3 * u)); }
+  const f3of = (fn) => { for (let f = 10; f < 500; f *= 1.002) if (fn(f) >= -3) return f; return NaN; };
+  const portLen = (Vb, fb, d = 0.05) => { const r = d / 2, Sp = Math.PI * r * r; return (C0 * C0 * Sp) / ((2 * Math.PI * fb) ** 2 * (Vb / 1000)) - 1.46 * r; };
+
   let charts = [];
   function build() {
     charts.forEach((c) => c.destroy()); charts = [];
-    ["c1", "c2", "c3"].forEach((id) => ($(id).innerHTML = ""));
+    ["c1", "c2", "c3", "c4", "c5"].forEach((id) => ($(id).innerHTML = ""));
     const teal = css("--teal"), gray = css("--gray"), amber = css("--amber");
 
     // 1
@@ -84,8 +96,33 @@
     $("params").innerHTML = [["Fs", W.fs + " Hz"], ["R<sub>e</sub>", W.Re + " Ω"], ["L<sub>e</sub>", "0.73 mH"], ["Mms", "17.9 g"], ["Cms", "1.12 mm/N"], ["BL", W.BL + " T·m"], ["Sd", "124.7 cm²"], ["Qms / Qes / Qts", `${W.Qms} / ${W.Qes} / ${W.Qts}`], ["Sensitivity (2.83 V, 1 m)", W.sens + " dB"]]
       .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
 
-    charts = [ch1, ch2, ch3];
-    applyText(); up1(); up2(); up3();
+    // 4 sealed box
+    const P0 = spl(1000, 2.83, false), f45 = FS(10, 1000, 240), set4 = tiles($("t4"), ["t_fc", "t_qtc", "t_f3s"]);
+    const ch4 = chart("p4", "ax_spl", [{ label: t("lg_sealed"), borderColor: teal }, { label: t("lg_ib"), borderColor: gray, borderDash: [6, 4], borderWidth: 1.5 }], 1000);
+    let vb4;
+    const up4 = () => { const Vb = vb4(), a = VAS / Vb;
+      ch4.data.datasets[0].data = f45.map((f) => ({ x: f, y: P0 + sealedDb(f, Vb) }));
+      ch4.data.datasets[1].data = f45.map((f) => ({ x: f, y: P0 + sealedDb(f, 0) }));
+      ch4.options.scales.y.min = 50; ch4.options.scales.y.max = 90; ch4.update();
+      set4("t_fc", Math.round(W.fs * Math.sqrt(1 + a)) + " Hz"); set4("t_qtc", (W.Qts * Math.sqrt(1 + a)).toFixed(2)); set4("t_f3s", Math.round(f3of((f) => sealedDb(f, Vb))) + " Hz"); };
+    vb4 = slider($("c4"), "l_vb", 3, 60, 0.1, 7.1, (v) => v.toFixed(1) + " L", up4);
+
+    // 5 ported box
+    const set5 = tiles($("t5"), ["t_f3v", "t_f3c", "t_port"]);
+    const ch5 = chart("p5", "ax_spl", [{ label: t("lg_vented"), borderColor: amber }, { label: t("lg_sealed_same"), borderColor: teal, borderWidth: 1.5 }, { label: t("lg_ib"), borderColor: gray, borderDash: [6, 4], borderWidth: 1.5 }], 1000);
+    const g5 = {};
+    const up5 = () => { const Vb = g5.vb(), fb = g5.fb();
+      ch5.data.datasets[0].data = f45.map((f) => ({ x: f, y: P0 + ventedDb(f, Vb, fb) }));
+      ch5.data.datasets[1].data = f45.map((f) => ({ x: f, y: P0 + sealedDb(f, Vb) }));
+      ch5.data.datasets[2].data = f45.map((f) => ({ x: f, y: P0 + sealedDb(f, 0) }));
+      ch5.options.scales.y.min = 40; ch5.options.scales.y.max = 90; ch5.update();
+      set5("t_f3v", Math.round(f3of((f) => ventedDb(f, Vb, fb))) + " Hz"); set5("t_f3c", Math.round(f3of((f) => sealedDb(f, Vb))) + " Hz");
+      const L = portLen(Vb, fb); set5("t_port", L > 0 ? (L * 100).toFixed(1) + " cm" : "—"); };
+    g5.vb = slider($("c5"), "l_vb", 5, 60, 0.1, 12.7, (v) => v.toFixed(1) + " L", up5);
+    g5.fb = slider($("c5"), "l_fb", 25, 60, 0.5, 40, (v) => v.toFixed(1) + " Hz", up5);
+
+    charts = [ch1, ch2, ch3, ch4, ch5];
+    applyText(); up1(); up2(); up3(); up4(); up5();
   }
 
   function applyText() {

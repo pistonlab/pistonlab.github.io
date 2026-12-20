@@ -3,7 +3,7 @@ en: {
   nav1: "1 · Mass on a spring", nav2: "2 · The circuit", nav3: "3 · Sound",
   kick: "A loudspeaker, from F = ma",
   h1: "Why does a speaker sound the way it does?",
-  lead: "A woofer is a mass on a spring, pushed by a wire in a magnet, pushing air like a piston. Three steps of high-school physics turn that sentence into the curve printed on a real datasheet — and every section ends with the math, proved.",
+  lead: "A woofer is a mass on a spring, pushed by a wire in a magnet, pushing air like a piston. A few steps of high-school physics turn that sentence into the curve printed on a real datasheet — and every section ends with the math, proved.",
   proof: "∑ The math, proved",
   s1_h: "A mass on a spring, pushed by a magnet",
   s1_p: "The cone has mass m. The rubber surround and the spider behind it act as a spring (stiffness k), air and material friction act as a damper (c), and the voice coil in the magnet gap feels a force BL·i. Newton's second law gives one equation:",
@@ -43,15 +43,42 @@ $$\\text{SPL}=20\\log_{10}\\frac{p}{20\\,\\mu\\text{Pa}}\\approx87.2\\ \\text{dB
 <h4>3. Why it falls 12 dB per octave below resonance</h4><p>Below f₀ the spring dominates, X ≈ F/k, so a = ω²F/k. Halving the frequency divides a by 4, and 20 log₁₀ 4 ≈ 12 dB.</p>
 <h4>4. Checking the datasheet against itself</h4>$$f_s=\\frac{1}{2\\pi\\sqrt{M_{ms}C_{ms}}}=\\frac{1}{2\\pi\\sqrt{0.0179\\times0.00112}}\\approx35.5\\ \\text{Hz},\\qquad Q_{es}=\\frac{2\\pi f_s M_{ms}R_e}{(BL)^2}\\approx0.418,$$
 <p>matching the listed 35.7 Hz and 0.42. Inductance L<sub>e</sub> makes the coil's impedance R<sub>e</sub> + jωL<sub>e</sub> rise with frequency, so at high frequency less current flows and the curve rolls off.</p>`,
+  nav4: "4 · Sealed box", nav5: "5 · Ported box",
+  l_vb: "Box volume V<sub>b</sub>", l_fb: "Port tuning f<sub>b</sub>",
+  t_fc: "Box resonance f<sub>c</sub>", t_qtc: "Q<sub>tc</sub>", t_f3s: "−3 dB point", t_f3v: "−3 dB, ported", t_f3c: "−3 dB, sealed (same box)", t_port: "Port length (5 cm tube)",
+  lg_sealed: "Sealed box", lg_ib: "No box (infinite wall)", lg_vented: "Ported box", lg_sealed_same: "Sealed, same volume",
+  s4_h: "Put it in a sealed box: air becomes a second spring",
+  s4_p: "Behind the cone sits a closed box of air. When the cone moves out, the air behind it expands and its pressure drops, pulling the cone back; when the cone moves in, the air is squeezed and pushes back. The trapped air is a spring, added to the suspension. A stiffer total spring raises the resonance and sharpens the peak:",
+  s4_note: "Same RS180-8, 2.83 V at 1 m. Shrink the box and watch the bass corner move up. Around 6 litres, Q<sub>tc</sub> reaches 0.707, the flattest possible curve with no bump.",
+  s4_proof: `<h4>1. Air as a spring</h4><p>Sound is fast, so the air in the box has no time to exchange heat: it is compressed adiabatically, pV<sup>γ</sup> = const. A small volume change ΔV then changes pressure by $$\\Delta p=-\\gamma p_0\\frac{\\Delta V}{V_b}=-\\rho c^2\\frac{\\Delta V}{V_b},$$ using the speed of sound c² = γp₀/ρ.</p>
+<p>The cone moving out by x enlarges the box by ΔV = S<sub>d</sub>x, and the pressure acts on the cone's area S<sub>d</sub>, so the restoring force is $$F=S_d\\,\\Delta p=-\\frac{\\rho c^2 S_d^2}{V_b}\\,x\\quad\\Longrightarrow\\quad k_{box}=\\frac{\\rho c^2 S_d^2}{V_b}.$$</p>
+<h4>2. What V<sub>as</sub> means</h4><p>Datasheets describe the suspension's softness as V<sub>as</sub>, the volume of air that would be exactly as stiff: k = ρc²S<sub>d</sub>²/V<sub>as</sub>. Check with the RS180-8: ρc²S<sub>d</sub>²C<sub>ms</sub> = 1.2 × 343² × 0.01247² × 0.00112 ≈ 24.6 L, matching the listed 0.86 ft³ = 24.4 L. So $$k_{total}=k\\Big(1+\\frac{V_{as}}{V_b}\\Big).$$</p>
+<h4>3. New resonance and Q</h4><p>The mass and the damping are unchanged, only k grows. Since f ∝ √k and Q = ω₀m/(damping) ∝ √k,</p>
+$$f_c=f_s\\sqrt{1+\\alpha},\\qquad Q_{tc}=Q_{ts}\\sqrt{1+\\alpha},\\qquad \\alpha=\\frac{V_{as}}{V_b}.$$
+<h4>4. The curve</h4><p>Pressure follows acceleration, so relative to the flat level the response is the second-order high-pass $$G(f)=\\frac{s^2}{s^2+s/Q_{tc}+1},\\qquad s=j\\frac{f}{f_c}.$$ Q<sub>tc</sub> = 1/√2 ≈ 0.707 gives the flattest curve; for the RS180-8 that needs α = (0.707/0.31)² − 1 ≈ 4.2, a box of about 5.8 L.</p>
+<p>Example: in 0.25 ft³ (7.1 L), α = 3.44, so f<sub>c</sub> = 35.7 × √4.44 ≈ 75 Hz and Q<sub>tc</sub> ≈ 0.65, giving −3 dB at about 82 Hz. (Parts Express lists 108 Hz for this box; we could not reproduce that figure from the standard formula.)</p>`,
+  s5_h: "Cut a hole: the ported box",
+  s5_p: "Add a tube to the box and the plug of air inside the tube becomes a second mass, bouncing on the spring of the box air. That pair resonates at the tuning frequency f<sub>b</sub>. Near f<sub>b</sub> the port does most of the work and the cone barely moves, so the bass reaches lower than a sealed box of the same size:",
+  s5_note: "Same driver, 2.83 V at 1 m, box losses Q<sub>L</sub> = 7. Below f<sub>b</sub> the port and the cone push against each other, so the bass falls off a cliff: 24 dB per octave instead of 12.",
+  s5_proof: `<h4>1. The port is a Helmholtz resonator</h4><p>The air in a tube of area S<sub>p</sub> and effective length L<sub>eff</sub> has mass M<sub>p</sub> = ρS<sub>p</sub>L<sub>eff</sub>. By the argument of section 4, the box air acts on it as a spring ρc²S<sub>p</sub>²/V<sub>b</sub>. Mass on a spring:</p>
+$$f_b=\\frac{1}{2\\pi}\\sqrt{\\frac{\\rho c^2 S_p^2/V_b}{\\rho S_p L_{eff}}}=\\frac{c}{2\\pi}\\sqrt{\\frac{S_p}{V_b\\,L_{eff}}}.$$
+<p>Solving for the length, and subtracting the end corrections (the air just outside each end moves too, about 1.46 r in total): $$L=\\frac{c^2 S_p}{(2\\pi f_b)^2 V_b}-1.46\\,r.$$</p>
+<h4>2. Two masses sharing one spring</h4><p>Let x be the cone's outward motion and y the port air's outward motion. The box gains volume S<sub>d</sub>x − S<sub>p</sub>y, so its pressure changes by Δp = −ρc²(S<sub>d</sub>x − S<sub>p</sub>y)/V<sub>b</sub>, and</p>
+$$m\\,x''+d\\,x'+k\\,x=F+S_d\\,\\Delta p,\\qquad M_p\\,y''+r\\,y'=S_p\\,\\Delta p.$$
+<p>The sound comes from both: the total outward volume acceleration S<sub>d</sub>x″ + S<sub>p</sub>y″.</p>
+<h4>3. The result</h4><p>Solving the pair for a sine wave (the same guess-and-match as section 1, with four unknowns) gives a fourth-order high-pass. In Thiele and Small's normalised form, with h = f<sub>b</sub>/f<sub>s</sub>, α = V<sub>as</sub>/V<sub>b</sub>, box losses Q<sub>L</sub>, and s = jf/√(f<sub>s</sub>f<sub>b</sub>):</p>
+$$G=\\frac{s^4}{s^4+a_1s^3+a_2s^2+a_3s+1},\\quad a_1=\\frac{Q_L+hQ_{ts}}{\\sqrt h\\,Q_LQ_{ts}},\\quad a_2=\\frac{h+(\\alpha+1+h^2)Q_LQ_{ts}}{h\\,Q_LQ_{ts}},\\quad a_3=\\frac{hQ_L+Q_{ts}}{\\sqrt h\\,Q_LQ_{ts}}.$$
+<p>Far below f<sub>b</sub>, G ≈ s⁴: halving the frequency divides the output by 16, which is 24 dB per octave.</p>
+<p>Example: in 0.45 ft³ (12.7 L) tuned to 40 Hz, the model gives −3 dB at about 49 Hz. Parts Express lists 48 Hz for this volume.</p>`,
   next_h: "Coming next",
-  next_p: "Measuring real speakers with a phone: a frequency sweep and a Fourier transform. Then: what a sealed box and a ported box do to the bass.",
+  next_p: "Measuring real speakers with a phone: a frequency sweep and a Fourier transform, to check these curves against reality.",
   foot: "Woofer parameters as published by",
 },
 zh: {
   nav1: "1 · 弹簧上的质量", nav2: "2 · 电路", nav3: "3 · 声音",
   kick: "从 F = ma 推出一个喇叭",
   h1: "喇叭的声音为什么是这个样子？",
-  lead: "低音喇叭就是一个挂在弹簧上的质量，被磁场里的导线推着，像活塞一样推空气。三步高中物理，就能把这句话变成真实规格书上印的那条曲线。每一节末尾都有数学证明。",
+  lead: "低音喇叭就是一个挂在弹簧上的质量，被磁场里的导线推着，像活塞一样推空气。几步高中物理，就能把这句话变成真实规格书上印的那条曲线。每一节末尾都有数学证明。",
   proof: "∑ 数学证明",
   s1_h: "弹簧上的质量，被磁铁推着",
   s1_p: "纸盆的质量是 m。纸盆边缘的橡胶折环和后面的定心支片像弹簧（硬度 k），空气和材料摩擦像阻尼（c），磁隙里的音圈受力 BL·i。用牛顿第二定律，得到一条方程：",
@@ -91,8 +118,35 @@ $$\\text{SPL}=20\\log_{10}\\frac{p}{20\\,\\mu\\text{Pa}}\\approx87.2\\ \\text{dB
 <h4>3. 为什么共振以下每个八度掉 12 dB</h4><p>f₀ 以下弹簧说了算，X ≈ F/k，所以 a = ω²F/k。频率减半，加速度变成四分之一，20 log₁₀ 4 ≈ 12 dB。</p>
 <h4>4. 用规格书自己验算自己</h4>$$f_s=\\frac{1}{2\\pi\\sqrt{M_{ms}C_{ms}}}=\\frac{1}{2\\pi\\sqrt{0.0179\\times0.00112}}\\approx35.5\\ \\text{Hz},\\qquad Q_{es}=\\frac{2\\pi f_s M_{ms}R_e}{(BL)^2}\\approx0.418,$$
 <p>和标称的 35.7 Hz、0.42 吻合。电感 L<sub>e</sub> 让音圈的阻抗 R<sub>e</sub> + jωL<sub>e</sub> 随频率升高，高频时电流变小，曲线就往下掉。</p>`,
+  nav4: "4 · 密封箱", nav5: "5 · 开孔箱",
+  l_vb: "箱体容积 V<sub>b</sub>", l_fb: "倒相管调谐 f<sub>b</sub>",
+  t_fc: "箱内共振 f<sub>c</sub>", t_qtc: "Q<sub>tc</sub>", t_f3s: "−3 dB 低频点", t_f3v: "−3 dB，开孔箱", t_f3c: "−3 dB，同容积密封箱", t_port: "倒相管长度（直径 5 cm）",
+  lg_sealed: "密封箱", lg_ib: "不装箱（无限大墙）", lg_vented: "开孔箱", lg_sealed_same: "同容积密封箱",
+  s4_h: "装进密封箱：空气变成第二根弹簧",
+  s4_p: "纸盆后面是一箱封闭的空气。纸盆往外走，后面的空气膨胀、压强变小，把纸盆往回拉；纸盆往里走，空气被压缩，往外顶。箱里的空气就是一根弹簧，叠加在悬挂系统上。总弹簧变硬，共振频率升高，峰也变尖：",
+  s4_note: "同一只 RS180-8，2.83 V、1 米。把箱子缩小，低频拐点就往上走。大约 6 升时 Q<sub>tc</sub> 到 0.707，这是没有鼓包的最平曲线。",
+  s4_proof: `<h4>1. 空气是弹簧</h4><p>声音变化很快，箱里的空气来不及和外界交换热量，是绝热压缩：pV<sup>γ</sup> = 常数。体积变化 ΔV 引起的压强变化是 $$\\Delta p=-\\gamma p_0\\frac{\\Delta V}{V_b}=-\\rho c^2\\frac{\\Delta V}{V_b},$$ 这里用了声速公式 c² = γp₀/ρ。</p>
+<p>纸盆向外移动 x，箱子体积变大 ΔV = S<sub>d</sub>x，压强作用在纸盆面积 S<sub>d</sub> 上，所以回复力是 $$F=S_d\\,\\Delta p=-\\frac{\\rho c^2 S_d^2}{V_b}\\,x\\quad\\Longrightarrow\\quad k_{box}=\\frac{\\rho c^2 S_d^2}{V_b}.$$</p>
+<h4>2. V<sub>as</sub> 是什么意思</h4><p>规格书用 V<sub>as</sub> 描述悬挂有多软：它是「硬度和悬挂一样的那么多空气」的体积，k = ρc²S<sub>d</sub>²/V<sub>as</sub>。用 RS180-8 验算：ρc²S<sub>d</sub>²C<sub>ms</sub> = 1.2 × 343² × 0.01247² × 0.00112 ≈ 24.6 升，和标称的 0.86 立方英尺 = 24.4 升吻合。所以 $$k_{total}=k\\Big(1+\\frac{V_{as}}{V_b}\\Big).$$</p>
+<h4>3. 新的共振频率和 Q</h4><p>质量和阻尼都没变，只有 k 变大。因为 f ∝ √k，Q = ω₀m/阻尼 ∝ √k，</p>
+$$f_c=f_s\\sqrt{1+\\alpha},\\qquad Q_{tc}=Q_{ts}\\sqrt{1+\\alpha},\\qquad \\alpha=\\frac{V_{as}}{V_b}.$$
+<h4>4. 曲线</h4><p>声压跟着加速度走，相对于平坦段，响应是二阶高通 $$G(f)=\\frac{s^2}{s^2+s/Q_{tc}+1},\\qquad s=j\\frac{f}{f_c}.$$ Q<sub>tc</sub> = 1/√2 ≈ 0.707 时曲线最平；RS180-8 要做到这点需要 α = (0.707/0.31)² − 1 ≈ 4.2，箱子大约 5.8 升。</p>
+<p>例子：0.25 立方英尺（7.1 升）的箱子，α = 3.44，f<sub>c</sub> = 35.7 × √4.44 ≈ 75 Hz，Q<sub>tc</sub> ≈ 0.65，−3 dB 点约 82 Hz。（Parts Express 给这个箱子标的是 108 Hz，用标准公式我们没能算出这个数。）</p>`,
+  s5_h: "开一个孔：开孔箱（倒相箱）",
+  s5_p: "给箱子装一根管子，管子里那段空气就成了第二个质量，在箱内空气这根弹簧上来回弹。这一对会在调谐频率 f<sub>b</sub> 共振。在 f<sub>b</sub> 附近主要是管子在出力，纸盆几乎不动，所以同样大小的箱子，低音能比密封箱下得更低：",
+  s5_note: "同一只喇叭，2.83 V、1 米，箱体损耗 Q<sub>L</sub> = 7。低于 f<sub>b</sub> 时管子和纸盆互相抵消，低音像掉下悬崖：每个八度掉 24 dB，而不是 12 dB。",
+  s5_proof: `<h4>1. 倒相管是一个亥姆霍兹共鸣器</h4><p>截面积 S<sub>p</sub>、有效长度 L<sub>eff</sub> 的管子里，空气质量 M<sub>p</sub> = ρS<sub>p</sub>L<sub>eff</sub>。按第 4 节同样的道理，箱内空气对它的弹簧硬度是 ρc²S<sub>p</sub>²/V<sub>b</sub>。弹簧上的质量：</p>
+$$f_b=\\frac{1}{2\\pi}\\sqrt{\\frac{\\rho c^2 S_p^2/V_b}{\\rho S_p L_{eff}}}=\\frac{c}{2\\pi}\\sqrt{\\frac{S_p}{V_b\\,L_{eff}}}.$$
+<p>反解出长度，再减去端口修正（管口外面紧挨着的空气也跟着动，两端合计约 1.46 r）：$$L=\\frac{c^2 S_p}{(2\\pi f_b)^2 V_b}-1.46\\,r.$$</p>
+<h4>2. 两个质量共用一根弹簧</h4><p>记纸盆向外位移 x，管内空气向外位移 y。箱子体积增加 S<sub>d</sub>x − S<sub>p</sub>y，压强变化 Δp = −ρc²(S<sub>d</sub>x − S<sub>p</sub>y)/V<sub>b</sub>，于是</p>
+$$m\\,x''+d\\,x'+k\\,x=F+S_d\\,\\Delta p,\\qquad M_p\\,y''+r\\,y'=S_p\\,\\Delta p.$$
+<p>声音来自两者：总的向外体积加速度 S<sub>d</sub>x″ + S<sub>p</sub>y″。</p>
+<h4>3. 结果</h4><p>对正弦输入解这一对方程（和第 1 节一样先猜后对系数，只是有四个未知数），得到一个四阶高通。用 Thiele 和 Small 的归一化写法，h = f<sub>b</sub>/f<sub>s</sub>，α = V<sub>as</sub>/V<sub>b</sub>，箱体损耗 Q<sub>L</sub>，s = jf/√(f<sub>s</sub>f<sub>b</sub>)：</p>
+$$G=\\frac{s^4}{s^4+a_1s^3+a_2s^2+a_3s+1},\\quad a_1=\\frac{Q_L+hQ_{ts}}{\\sqrt h\\,Q_LQ_{ts}},\\quad a_2=\\frac{h+(\\alpha+1+h^2)Q_LQ_{ts}}{h\\,Q_LQ_{ts}},\\quad a_3=\\frac{hQ_L+Q_{ts}}{\\sqrt h\\,Q_LQ_{ts}}.$$
+<p>远低于 f<sub>b</sub> 时 G ≈ s⁴：频率减半，输出变成十六分之一，也就是每个八度掉 24 dB。</p>
+<p>例子：0.45 立方英尺（12.7 升）、调谐到 40 Hz，模型给出 −3 dB 点约 49 Hz。Parts Express 对这个容积标的是 48 Hz。</p>`,
   next_h: "接下来",
-  next_p: "用手机测真实喇叭：扫频录音加傅里叶变换。然后：密封箱和开孔箱分别怎么改变低音。",
+  next_p: "用手机测真实喇叭：扫频录音加傅里叶变换，拿真实测量来检验这些曲线。",
   foot: "喇叭参数来自",
 },
 };
